@@ -495,8 +495,10 @@ fn progress_window() {
     hold.store(false, Ordering::Relaxed);
 }
 
-/// A hand sketch (كروكي) under the plan, turned into walls in one click, with
-/// the window in Arabic: `NEWERA_SKETCH` names the image, 1 cm per pixel.
+/// A hand sketch (كروكي) or a printed plan under the drawing, turned into walls
+/// in one click, with the window in Arabic: `NEWERA_SKETCH` names the image,
+/// `NEWERA_CM_PER_PX` its scale (default 1) and `NEWERA_PRINTED=1` reads it
+/// as a printed plan instead of a sketch.
 #[test]
 #[ignore = "visual review; needs a GPU"]
 fn arabic_sketch_to_3d() {
@@ -509,7 +511,10 @@ fn arabic_sketch_to_3d() {
         background: Some(newera_core::BackgroundImage {
             path: path.clone(),
             size_px: [w, h],
-            cm_per_px: 1.0,
+            cm_per_px: std::env::var("NEWERA_CM_PER_PX")
+                .ok()
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(1.0),
             opacity: 0.5,
             visible: true,
             ..Default::default()
@@ -523,7 +528,8 @@ fn arabic_sketch_to_3d() {
     });
     render("arabic-sketch-to-3d", shared, |app| {
         crate::i18n::set(crate::i18n::Lang::Ar);
-        app.walls_from_background(true, None);
+        let printed = std::env::var("NEWERA_PRINTED").is_ok_and(|v| v == "1");
+        app.walls_from_background(!printed, None);
     });
     crate::i18n::set(crate::i18n::Lang::Pt);
 }

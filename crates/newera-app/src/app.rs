@@ -1708,6 +1708,15 @@ impl NewEraApp {
                     self.save(true);
                 }
                 ui.separator();
+                if menu_item(
+                    ui,
+                    icon::IMAGE,
+                    crate::i18n::tr("Importar planta ou croqui (JPG, PNG)…"),
+                    "",
+                    true,
+                ) {
+                    self.import_background();
+                }
                 ui.menu_button(
                     format!("{} {}", icon::EXPORT, crate::i18n::tr("Exportar planta")),
                     |ui| {
@@ -1991,6 +2000,15 @@ impl NewEraApp {
                     });
                 }
                 ui.separator();
+                if menu_item(
+                    ui,
+                    icon::IMAGE,
+                    crate::i18n::tr("Importar planta ou croqui (JPG, PNG)…"),
+                    "",
+                    true,
+                ) {
+                    self.import_background();
+                }
                 ui.menu_button(
                     format!("{} {}", icon::IMAGE, crate::i18n::tr("Imagem de fundo")),
                     |ui| {

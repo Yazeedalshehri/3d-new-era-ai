@@ -1156,6 +1156,10 @@ const TABLE: &[(&str, &str)] = &[
         "Desenho à mão (croqui) com linhas finas. Calibre a escala antes.",
         "رسم يدوي (كروكي) بخطوط رفيعة. عاير المقياس أولًا.",
     ),
+    (
+        "Importar planta ou croqui (JPG, PNG)…",
+        "استيراد مخطط أو كروكي (JPG أو PNG)…",
+    ),
 ];
 
 /// The Arabic for a Portuguese text of the interface.

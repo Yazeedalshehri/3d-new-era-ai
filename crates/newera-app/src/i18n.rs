@@ -2246,6 +2246,11 @@ fn translations(pt: &str) -> Option<[&'static str; 3]> {
             "Quiconque a cette adresse modifie ce projet : traitez-la comme un mot de passe.",
         ],
         // Turning a plan image or a hand sketch into walls.
+        "Importar planta ou croqui (JPG, PNG)…" => [
+            "Import plan or sketch (JPG, PNG)…",
+            "Importar plano o croquis (JPG, PNG)…",
+            "Importer un plan ou un croquis (JPG, PNG)…",
+        ],
         "⚠ Importe primeiro a imagem da planta (Imagem de fundo → Importar…)." => [
             "⚠ Import the plan image first (Background image → Import…).",
             "⚠ Importe primero la imagen del plano (Imagen de fondo → Importar…).",
